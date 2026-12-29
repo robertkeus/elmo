@@ -109,6 +109,7 @@ export const SCRAPER_PROVIDER_LABELS = [
 
 export const API_PROVIDER_LABELS = [
 	["openai-api", "OpenAI API"],
+	["chatgpt-plan", "ChatGPT Plan"],
 	["anthropic-api", "Anthropic API"],
 	["mistral-api", "Mistral API"],
 	["gemini-api", "Gemini API"],
@@ -190,6 +191,8 @@ export const STATUS_TARGETS = [
 
 /** Shipped and documented, but kept off the status page and scheduled tests because we hold no credentials for them. */
 export const UNMONITORED_TARGETS = [
+	"chatgpt:chatgpt-plan:gpt-6.3-astra",
+	"chatgpt:chatgpt-plan:gpt-6.3-astra:online",
 	"gemini:gemini-api:gemini-3.8-flash",
 	"gemini:gemini-api:gemini-3.8-flash:online",
 	"glm:zai-api:glm-5.2",

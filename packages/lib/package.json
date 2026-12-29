@@ -43,6 +43,7 @@
 		"./reports/lifecycle": "./src/reports/lifecycle.ts",
 		"./queues/report-jobs": "./src/queues/report-jobs.ts",
 		"./secrets": "./src/secrets/index.ts",
+		"./chatgpt-plan": "./src/chatgpt-plan/index.ts",
 		"./providers": "./src/providers/index.ts",
 		"./providers/types": "./src/providers/types.ts",
 		"./entitlements": "./src/entitlements/index.ts",

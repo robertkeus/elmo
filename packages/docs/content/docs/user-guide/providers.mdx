@@ -63,6 +63,7 @@ The Query Fan-Out page shows the web searches an engine ran while answering a pr
 | API | Query fan-out |
 | --- | :---: |
 | OpenAI API | ✅ |
+| ChatGPT Plan | ✅ |
 | Anthropic API | ✅ |
 | Mistral API | ✅ |
 | Gemini API | ✅ |
@@ -231,6 +232,7 @@ These hit the provider API directly — cheaper per token than scrapers, but the
 |---|---|---|
 | **Anthropic API** (`ANTHROPIC_API_KEY`) | Claude Sonnet / Opus / Haiku | ~$4–5 per tracked model |
 | **OpenAI API** (`OPENAI_API_KEY`) | `gpt-6-luna` with web search (ChatGPT-like, but not the real UI) | ~$2–3 per tracked model |
+| **ChatGPT Plan** ([sign in](#chatgpt-plan)) | ChatGPT models with web search, on your own ChatGPT subscription | included in your plan, within its limits |
 | **Mistral API** (`MISTRAL_API_KEY`) | Mistral Small / Medium / Large, optional web search via the beta Conversations API | pass-through |
 | **Gemini API** (`GEMINI_API_KEY`) | Gemini models, optional Google Search grounding (Gemini-like, but not the real Gemini app) | pass-through |
 | **Z.ai API** (`ZAI_API_KEY`) | GLM models (`glm-5.2`, `glm-5.3`, ...), optional web search via Z.ai's `web_search` tool | pass-through |
@@ -244,6 +246,7 @@ Example scrape targets:
 ```
 claude:anthropic-api:claude-haiku-5-5
 chatgpt:openai-api:gpt-6-luna:online
+chatgpt:chatgpt-plan:gpt-6.3-astra:online
 mistral:mistral-api:mistral-medium-latest:online
 gemini:gemini-api:gemini-3.8-flash:online
 glm:zai-api:glm-5.2:online
@@ -309,6 +312,14 @@ TYPESAFE_API_KEY=...
 SCRAPE_TARGETS=chatgpt:dataforseo:online,google-ai-mode:dataforseo:online
 ```
 
+### ChatGPT Plan
+
+A self-hosted instance can use your ChatGPT subscription through OpenAI's [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source), which is in preview. Open **Settings → LLMs**, click **Connect** under **ChatGPT Plan**, sign in, and allow Elmo to use your plan. Then name `chatgpt-plan` in `SCRAPE_TARGETS` and restart.
+
+- Elmo has to run on the computer you sign in from, at a `localhost` address, because OpenAI only returns to that computer.
+- Runs draw on the same limits as your other ChatGPT use. When a limit is reached, Elmo pauses these runs for 15 minutes and never falls back to a paid API key.
+- The connection is stored encrypted, so `ELMO_ENCRYPTION_KEY` must be set.
+
 ## SCRAPE_TARGETS format
 
 ```
@@ -316,8 +327,8 @@ model:provider[:version][:online]
 ```
 
 - `model` — the AI surface being tracked (`chatgpt`, `claude`, `google-ai-mode`, `google-ai-overview`, `gemini`, `bing-ai-mode`, `perplexity`, `grok`, `kimi`, `meta`, `glm`).
-- `provider` — how to reach it (`cloro`, `brightdata`, `oxylabs`, `searchapi`, `olostep`, `dataforseo`, `openai-api`, `anthropic-api`, `mistral-api`, `zai-api`, `gemini-api`, `openrouter`).
-- `version` — required for `openai-api`, `anthropic-api`, `mistral-api`, `zai-api`, `gemini-api`, `openrouter`. Optional for scrapers (pass a BrightData dataset id here, or a DataForSEO `model_name` to switch that target to the LLM Responses API).
+- `provider` — how to reach it (`cloro`, `brightdata`, `oxylabs`, `searchapi`, `olostep`, `dataforseo`, `openai-api`, `chatgpt-plan`, `anthropic-api`, `mistral-api`, `zai-api`, `gemini-api`, `openrouter`).
+- `version` — required for `openai-api`, `chatgpt-plan`, `anthropic-api`, `mistral-api`, `zai-api`, `gemini-api`, `openrouter`. Optional for scrapers (pass a BrightData dataset id here, or a DataForSEO `model_name` to switch that target to the LLM Responses API).
 - `:online` — append to enable web search. Required for most scraped models since the live UIs always search.
 
 Entries are comma-separated.

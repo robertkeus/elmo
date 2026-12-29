@@ -2,6 +2,7 @@ import { PROVIDERS_DOCS_URL } from "@workspace/config/constants";
 import { DEFAULT_MARKET } from "@workspace/config/markets";
 import { anthropicApi } from "./registry/anthropic-api";
 import { brightdata } from "./registry/brightdata";
+import { chatgptPlan } from "./registry/chatgpt-plan";
 import { cloro } from "./registry/cloro";
 import { dataforseo } from "./registry/dataforseo";
 import { geminiApi } from "./registry/gemini-api";
@@ -35,6 +36,7 @@ const providerMap: Record<string, Provider> = {
 	oxylabs,
 	cloro,
 	"openai-api": openaiApi,
+	"chatgpt-plan": chatgptPlan,
 	"anthropic-api": anthropicApi,
 	"mistral-api": mistralApi,
 	"gemini-api": geminiApi,

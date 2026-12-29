@@ -12,6 +12,8 @@ const PROVIDER_COST_ESTIMATES_USD: Record<string, number> = {
 	cloro: 0.01,
 	dataforseo: 0.005,
 	"openai-api": 0.01,
+	// Drawn from a subscription the operator already pays for.
+	"chatgpt-plan": 0,
 	"anthropic-api": 0.01,
 	"mistral-api": 0.005,
 	"gemini-api": 0.005,

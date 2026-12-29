@@ -71,6 +71,7 @@ export function validateScrapeTargets(
 		}
 		if (
 			(config.provider === "openai-api" ||
+				config.provider === "chatgpt-plan" ||
 				config.provider === "anthropic-api" ||
 				config.provider === "mistral-api" ||
 				config.provider === "gemini-api" ||

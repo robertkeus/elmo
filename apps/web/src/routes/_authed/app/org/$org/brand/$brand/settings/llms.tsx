@@ -22,6 +22,7 @@ import { buttonVariants } from "@workspace/ui/components/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@workspace/ui/components/card";
 import { cn } from "@workspace/ui/lib/utils";
 import { Fragment, type ReactNode, useState } from "react";
+import { ChatgptPlanCard } from "@/components/chatgpt-plan-card";
 import { formatUsd, PlatformList, PlatformPicker, projectSelectionCostUsd } from "@/components/platform-picker";
 import { RichMessage } from "@/components/rich-message";
 import { UnsavedChangesBar } from "@/components/unsaved-changes-bar";
@@ -32,24 +33,34 @@ import { pageHead } from "@/lib/route-head";
 import { useWriteErrorMessage } from "@/lib/write-errors";
 import { m } from "@/paraglide/messages";
 import { getLocale } from "@/paraglide/runtime";
+import { type ChatgptPlanState, getChatgptPlanFn, type SignInOutcome } from "@/server/chatgpt-plan";
 import { getModelPickerStateFn, type ModelPickerState, updateEnabledModelsFn } from "@/server/platform-picks";
 import { getPremiumPoolFn, type PremiumPool } from "@/server/premium-tracking";
 
+const SIGN_IN_OUTCOMES: SignInOutcome[] = ["connected", "declined", "plan_not_shared", "other_account", "failed"];
+
 export const Route = createFileRoute("/_authed/app/org/$org/brand/$brand/settings/llms")({
 	staticData: { crumb: m.llms },
-	loader: async ({ context }): Promise<{ picker: ModelPickerState; premium: PremiumPool }> => {
-		const [picker, premium] = await Promise.all([
+	validateSearch: (search: Record<string, unknown>): { chatgpt?: SignInOutcome } =>
+		SIGN_IN_OUTCOMES.includes(search.chatgpt as SignInOutcome) ? { chatgpt: search.chatgpt as SignInOutcome } : {},
+	loader: async ({
+		context,
+	}): Promise<{ picker: ModelPickerState; premium: PremiumPool; chatgptPlan: ChatgptPlanState }> => {
+		const [picker, premium, chatgptPlan] = await Promise.all([
 			getModelPickerStateFn({ data: { brandId: context.brandId } }),
 			getPremiumPoolFn({ data: { brandId: context.brandId } }),
+			getChatgptPlanFn({ data: { brandId: context.brandId } }),
 		]);
-		return { picker, premium };
+		return { picker, premium, chatgptPlan };
 	},
 	head: pageHead({ description: m.choose_which_ai_models }),
 	component: LlmsSettingsPage,
 });
 
 function LlmsSettingsPage() {
-	const { picker, premium } = Route.useLoaderData();
+	const { picker, premium, chatgptPlan } = Route.useLoaderData();
+	const { chatgpt } = Route.useSearch();
+	const brandId = useBrandId();
 
 	return (
 		<div className="max-w-6xl space-y-8">
@@ -62,6 +73,7 @@ function LlmsSettingsPage() {
 
 			{picker.editable ? <PlatformGroups picker={picker} /> : <TrackedPlatforms picker={picker} />}
 
+			{chatgptPlan && <ChatgptPlanCard brandId={brandId} plan={chatgptPlan} outcome={chatgpt} />}
 			{premium.available && <PremiumApiPool premium={premium} />}
 			{picker.unconfiguredPlatforms.length > 0 && <AddPlatformsCard platforms={picker.unconfiguredPlatforms} />}
 		</div>

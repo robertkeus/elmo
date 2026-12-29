@@ -18,6 +18,7 @@ import { Route as AuthedChangePasswordRouteImport } from './routes/_authed/chang
 import { Route as AuthedChoosePlanRouteImport } from './routes/_authed/choose-plan'
 import { Route as AuthedReportsRouteImport } from './routes/_authed/reports'
 import { Route as AuthAuthorizeRouteImport } from './routes/auth/authorize'
+import { Route as AuthChatgptPlanRouteImport } from './routes/auth/chatgpt-plan'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as AuthLogoutRouteImport } from './routes/auth/logout'
@@ -142,6 +143,11 @@ const AuthedReportsRoute = AuthedReportsRouteImport.update({
 const AuthAuthorizeRoute = AuthAuthorizeRouteImport.update({
   id: '/auth/authorize',
   path: '/auth/authorize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthChatgptPlanRoute = AuthChatgptPlanRouteImport.update({
+  id: '/auth/chatgpt-plan',
+  path: '/auth/chatgpt-plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
@@ -599,6 +605,7 @@ export interface FileRoutesByFullPath {
   '/choose-plan': typeof AuthedChoosePlanRoute
   '/reports': typeof AuthedReportsRouteWithChildren
   '/auth/authorize': typeof AuthAuthorizeRoute
+  '/auth/chatgpt-plan': typeof AuthChatgptPlanRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/logout': typeof AuthLogoutRoute
@@ -686,6 +693,7 @@ export interface FileRoutesByTo {
   '/change-password': typeof AuthedChangePasswordRoute
   '/choose-plan': typeof AuthedChoosePlanRoute
   '/auth/authorize': typeof AuthAuthorizeRoute
+  '/auth/chatgpt-plan': typeof AuthChatgptPlanRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/logout': typeof AuthLogoutRoute
@@ -775,6 +783,7 @@ export interface FileRoutesById {
   '/_authed/choose-plan': typeof AuthedChoosePlanRoute
   '/_authed/reports': typeof AuthedReportsRouteWithChildren
   '/auth/authorize': typeof AuthAuthorizeRoute
+  '/auth/chatgpt-plan': typeof AuthChatgptPlanRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/logout': typeof AuthLogoutRoute
@@ -867,6 +876,7 @@ export interface FileRouteTypes {
     | '/choose-plan'
     | '/reports'
     | '/auth/authorize'
+    | '/auth/chatgpt-plan'
     | '/auth/forgot-password'
     | '/auth/login'
     | '/auth/logout'
@@ -954,6 +964,7 @@ export interface FileRouteTypes {
     | '/change-password'
     | '/choose-plan'
     | '/auth/authorize'
+    | '/auth/chatgpt-plan'
     | '/auth/forgot-password'
     | '/auth/login'
     | '/auth/logout'
@@ -1042,6 +1053,7 @@ export interface FileRouteTypes {
     | '/_authed/choose-plan'
     | '/_authed/reports'
     | '/auth/authorize'
+    | '/auth/chatgpt-plan'
     | '/auth/forgot-password'
     | '/auth/login'
     | '/auth/logout'
@@ -1129,6 +1141,7 @@ export interface RootRouteChildren {
   AuthedRoute: typeof AuthedRouteWithChildren
   DotwellKnownChangePasswordRoute: typeof DotwellKnownChangePasswordRoute
   AuthAuthorizeRoute: typeof AuthAuthorizeRoute
+  AuthChatgptPlanRoute: typeof AuthChatgptPlanRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthLogoutRoute: typeof AuthLogoutRoute
@@ -1224,6 +1237,13 @@ declare module '@tanstack/react-router' {
       path: '/auth/authorize'
       fullPath: '/auth/authorize'
       preLoaderRoute: typeof AuthAuthorizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/chatgpt-plan': {
+      id: '/auth/chatgpt-plan'
+      path: '/auth/chatgpt-plan'
+      fullPath: '/auth/chatgpt-plan'
+      preLoaderRoute: typeof AuthChatgptPlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/forgot-password': {
@@ -2026,6 +2046,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthedRoute: AuthedRouteWithChildren,
   DotwellKnownChangePasswordRoute: DotwellKnownChangePasswordRoute,
   AuthAuthorizeRoute: AuthAuthorizeRoute,
+  AuthChatgptPlanRoute: AuthChatgptPlanRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthLogoutRoute: AuthLogoutRoute,

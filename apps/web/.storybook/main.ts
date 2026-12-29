@@ -51,6 +51,7 @@ const config: StorybookConfig = {
 						find: /^@\/server\/platform-picks(\.ts)?$/,
 						replacement: path.resolve(mocksDir, "server-platform-picks.ts"),
 					},
+					{ find: /^@\/server\/chatgpt-plan(\.ts)?$/, replacement: path.resolve(mocksDir, "server-chatgpt-plan.ts") },
 					{ find: /^@\/server\/prompts(\.ts)?$/, replacement: path.resolve(mocksDir, "server-prompts.ts") },
 					{
 						find: /^@\/server\/prompt-suggestions(\.ts)?$/,

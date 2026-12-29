@@ -19,6 +19,7 @@ import { tanstackStartCookies } from "better-auth/tanstack-start";
 import type { JWTPayload } from "jose";
 import { db } from "../db/db";
 import * as schema from "../db/schema";
+import { cookiePrefixFor } from "./cookie-prefix";
 import { nativeClientRegistrationDefault } from "./native-client-registration";
 import { ac, adminRole, memberRole, ownerRole, userRole } from "./permissions";
 
@@ -116,6 +117,7 @@ export function createAuth(options?: CreateAuthOptions) {
 		baseURL,
 		basePath: "/api/auth",
 		trustedOrigins: origins,
+		advanced: { cookiePrefix: cookiePrefixFor(baseURL) },
 
 		// The default memory store is per-instance and resets on cold starts.
 		rateLimit: { storage: "database" },

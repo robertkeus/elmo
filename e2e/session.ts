@@ -19,9 +19,6 @@ import {
   modeDatabaseUrl,
 } from "./fixtures";
 
-/** better-auth's session cookie name on a non-HTTPS base URL. */
-const SESSION_COOKIE_NAME = "better-auth.session_token";
-
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** The running project's own database; projects that name no mode, like `worker`, share local's. */
@@ -81,10 +78,11 @@ export async function issueSessionCookie(userId: string): Promise<string> {
 
 /** Cookie payload shaped for `browserContext.addCookies`. */
 export function sessionCookie(value: string, baseURL: string) {
+  const { hostname, port } = new URL(baseURL);
   return {
-    name: SESSION_COOKIE_NAME,
+    name: `${port ? `elmo-${port}` : "better-auth"}.session_token`,
     value,
-    domain: new URL(baseURL).hostname,
+    domain: hostname,
     path: "/",
     httpOnly: true,
     secure: false,
